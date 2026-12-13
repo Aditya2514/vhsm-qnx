@@ -1,0 +1,47 @@
+# Build outputs (QNX x86_64 binaries built with qcc)
+/vprobe
+/vcrypto-init
+/vcrypto-test
+/vcrypto-stress
+*.o
+# Core dumps from crashed programs
+*.core
+
+# Private notes, never committed
+/private/
+/vcrypto-devtest
+/devcrypto-virtio.so
+/vbus
+/ecu-tx
+/ecu-rx
+/attacker
+/devcrypto-virtio-faulty.so
+/build/
+/vcrypto-model
+/devcrypto-stress
+/examples/devcrypto-mini/mini-plugin.so
+/examples/devcrypto-mini/cbc-client
+/examples/my-plugin/
+/dashboard
+/qcrypto-vhsm.so
+/qcrypto-vhsm-test
+/qcrypto-vhsm-restart-test
+
+# Local assistant instructions (kept locally, not published)
+/CLAUDE.md
+
+# Editor, shell and tool files that must never be committed. (In Claude Code's
+# sandboxed shell these paths appear as /dev/null placeholders; only .claude/
+# exists on disk.)
+/.claude/
+/.bash_profile
+/.bashrc
+/.gitconfig
+/.gitmodules
+/.idea
+/.mcp.json
+/.profile
+/.ripgreprc
+/.vscode
+/.zprofile
+/.zshrc

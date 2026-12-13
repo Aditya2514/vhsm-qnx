@@ -1,0 +1,18 @@
+<!-- vhsm-slm.xml - vHSM for QNX: devcrypto + our plugin under System Launch and Monitor.
+     SLM starts devcrypto in the foreground (-D) so it can watch it, waits for /dev/crypto,
+     and restarts it if it ever terminates abnormally. Because there is no daemonizing with -D,
+     the plugin may claim the device at init (-o claim-at-init): a restarted devcrypto is then
+     ready before /dev/crypto appears, instead of setting the device up on the first request.
+       sudo slm -n /dev/slm-vhsm -R 10/min /tmp/vhsm-slm.xml
+     (a separate SLM instance: the system's own SLM and its config are left alone)
+     Copyright 2026 Aditya. SPDX-License-Identifier: Apache-2.0 -->
+<SLM:system>
+    <SLM:component name="devcrypto">
+        <SLM:command>/usr/bin/devcrypto</SLM:command>
+        <SLM:args>-D -o claim-at-init /tmp/devcrypto-virtio.so</SLM:args>
+        <SLM:repair>restart</SLM:repair>
+        <SLM:waitfor wait="pathname" polltime="10:20000">/dev/crypto</SLM:waitfor>
+        <SLM:stdout>/dev/null</SLM:stdout>
+        <SLM:stderr>/dev/null</SLM:stderr>
+    </SLM:component>
+</SLM:system>
