@@ -54,7 +54,7 @@ One row per official judging criterion (equal weight): what answers it, and wher
    Verified on a new `mkqnximage` directory: with `--clean --run` the guest lists the device (`1af4/1054` in `pci-tool -v`).
 2. Clone and build (QNX tools need bash with the SDP environment):
    ```
-   git clone <this repository> vhsm-qnx && cd vhsm-qnx
+   git clone https://github.com/Aditya2514/vhsm-qnx.git && cd vhsm-qnx
    bash -c 'source ~/qnx800/qnxsdp-env.sh && make all devcrypto-virtio-faulty.so'
    ```
 3. Check the device and the driver (replace the address with your VM's):
