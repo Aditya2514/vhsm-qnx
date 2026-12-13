@@ -156,8 +156,9 @@ run-suites: $(SUITE_BINS)
 	$(call VHSM_COPY,$^ secoc/secoc-demo.sh tools/run-suites.sh)
 	ssh $(SSHFLAGS) $(VM) 'sh /tmp/run-suites.sh $(or $(MODE),irq)'
 
-# Mixed load on one devcrypto (8 clients, shared sessions, qcrypto loop, SecOC at 1 ms), then
-# kill -9 of devcrypto under SLM while SecOC and a qcrypto application both run
+# Mixed load on one devcrypto (8 clients, shared sessions, qcrypto loop, SecOC at the 10 ms demo
+# interval; tools/stress-mixed.sh explains why not 1 ms), then kill -9 of devcrypto under SLM
+# while SecOC and a qcrypto application both run
 STRESS_BINS = devcrypto-stress devcrypto-virtio.so qcrypto-vhsm.so qcrypto-vhsm-test qcrypto-vhsm-restart-test \
               vbus ecu-tx ecu-rx attacker
 run-stress: $(STRESS_BINS)
